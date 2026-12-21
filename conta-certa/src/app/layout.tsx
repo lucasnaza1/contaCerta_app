@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Pixelify_Sans, Press_Start_2P } from "next/font/google";
 import "./globals.css";
 import { ServiceWorkerRegistro } from "@/components/ServiceWorkerRegistro";
 
@@ -8,8 +8,16 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Fontes pixel do guia (seção 3.4): Pixelify Sans para títulos/rótulos/botões
+// e Press Start 2P apenas para logo e celebrações (é muito larga).
+const pixelify = Pixelify_Sans({
+  variable: "--font-pixelify",
+  subsets: ["latin"],
+});
+
+const pressStart = Press_Start_2P({
+  variable: "--font-press-start",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -28,8 +36,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#5EEAC0" },
-    { media: "(prefers-color-scheme: dark)", color: "#0C1613" },
+    { media: "(prefers-color-scheme: light)", color: "#145A52" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F2D26" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -44,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${pixelify.variable} ${pressStart.variable} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "pixelarticons/react";
 import { Abas } from "@/components/Abas";
 import { IconeBanco } from "@/components/IconeBanco";
 import { agruparFaturas, consolidar, type ResumoMes } from "@/lib/calculos";
@@ -29,7 +29,7 @@ export default function PaginaMeses() {
     return (
       <div className="flex flex-1 flex-col">
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-6">
-          <h1 className="pb-4 text-lg font-bold">Meses</h1>
+          <h1 className="pb-4 font-pixel text-lg font-bold">Meses</h1>
           <p className="text-sm text-foreground/60">
             Faça o cadastro inicial na tela Mês para começar.
           </p>
@@ -45,7 +45,7 @@ export default function PaginaMeses() {
   return (
     <div className="flex flex-1 flex-col">
       <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-6">
-        <h1 className="pb-4 text-lg font-bold">Meses</h1>
+        <h1 className="pb-4 font-pixel text-lg font-bold">Meses</h1>
 
         {resumos.length === 0 ? (
           <p className="py-8 text-center text-sm text-foreground/50">
@@ -91,19 +91,19 @@ function DashboardMeses({ resumos, selecionado, onSelecionar }: DashboardMesesPr
   const sel = resumos.find((r) => r.mes === selecionado);
 
   return (
-    <section aria-labelledby="titulo-dashboard" className="rounded-2xl bg-surface p-4 shadow-sm">
+    <section aria-labelledby="titulo-dashboard" className="pixel-box p-4">
       <div className="flex items-baseline justify-between gap-2 pb-3">
-        <h2 id="titulo-dashboard" className="text-[15px] font-bold">
+        <h2 id="titulo-dashboard" className="font-pixel text-[15px] font-bold">
           Entradas × Despesas
         </h2>
         {/* Legenda */}
         <div className="flex items-center gap-3 text-xs text-foreground/60">
           <span className="flex items-center gap-1">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-previsao" />
+            <span aria-hidden className="h-2 w-2 bg-previsao" />
             Entradas
           </span>
           <span className="flex items-center gap-1">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-despesa" />
+            <span aria-hidden className="h-2 w-2 bg-despesa" />
             Despesas
           </span>
         </div>
@@ -123,19 +123,19 @@ function DashboardMeses({ resumos, selecionado, onSelecionar }: DashboardMesesPr
             </span>
           </div>
           <dl className="grid grid-cols-3 gap-2 pt-2 text-center">
-            <div className="rounded-xl bg-previsao/5 px-2 py-2">
+            <div className="pixel-box--fina bg-previsao/5 px-2 py-2">
               <dt className="text-xs text-foreground/50">Entradas</dt>
               <dd className="text-sm font-semibold tabular-nums text-previsao">
                 {formatarBRL(sel.entradas)}
               </dd>
             </div>
-            <div className="rounded-xl bg-despesa/5 px-2 py-2">
+            <div className="pixel-box--fina bg-despesa/5 px-2 py-2">
               <dt className="text-xs text-foreground/50">Despesas</dt>
               <dd className="text-sm font-semibold tabular-nums text-despesa">
                 {formatarBRL(sel.despesas)}
               </dd>
             </div>
-            <div className="rounded-xl bg-foreground/5 px-2 py-2">
+            <div className="pixel-box--fina bg-foreground/5 px-2 py-2">
               <dt className="text-xs text-foreground/50">Acumulado</dt>
               <dd
                 className={`text-sm font-semibold tabular-nums ${
@@ -148,14 +148,14 @@ function DashboardMeses({ resumos, selecionado, onSelecionar }: DashboardMesesPr
           </dl>
           <Link
             href={`/?mes=${sel.mes}`}
-            className="mt-2 inline-block rounded-full px-3 py-1 text-xs font-medium text-previsao hover:bg-menta/20"
+            className="botao-min pixel-box--fina mt-2 inline-block bg-menta/20 px-3 py-1.5 font-pixel text-xs font-medium text-previsao"
           >
             Abrir {nomeMesCurto(sel.mes).toLowerCase()} na tela Mês
           </Link>
         </div>
       )}
 
-      {/* Gráfico: um botão por mês, duas barras proporcionais */}
+      {/* Gráfico: um botão por mês, duas barras proporcionais em blocos pixel */}
       <div
         role="group"
         aria-label="Escolher mês no gráfico"
@@ -170,21 +170,21 @@ function DashboardMeses({ resumos, selecionado, onSelecionar }: DashboardMesesPr
               onClick={() => onSelecionar(r.mes)}
               aria-pressed={ativo}
               aria-label={`${nomeMesAno(r.mes)}: entradas ${formatarBRL(r.entradas)}, despesas ${formatarBRL(r.despesas)}`}
-              className={`botao-min flex h-full min-w-10 flex-1 shrink-0 flex-col items-stretch justify-end rounded-lg px-1 pb-1 transition-colors ${
+              className={`botao-min flex h-full min-w-10 flex-1 shrink-0 flex-col items-stretch justify-end px-1 pb-1 transition-colors ${
                 ativo ? "bg-menta/20" : "hover:bg-foreground/5"
               }`}
             >
               <span className="flex h-full items-end justify-center gap-0.5" aria-hidden>
                 <span
-                  className="w-2.5 rounded-t bg-previsao transition-[height] duration-300"
+                  className="pixel-barra-verde w-2.5 transition-[height] duration-300"
                   style={{ height: `${Math.max(2, (r.entradas / maxBarra) * 100)}%` }}
                 />
                 <span
-                  className="w-2.5 rounded-t bg-despesa transition-[height] duration-300"
+                  className="pixel-barra-vermelha w-2.5 transition-[height] duration-300"
                   style={{ height: `${Math.max(2, (r.despesas / maxBarra) * 100)}%` }}
                 />
               </span>
-              <span className="pt-1 text-center text-[9px] leading-none font-medium text-foreground/60">
+              <span className="pt-1 text-center font-pixel text-[9px] leading-none font-medium text-foreground/60">
                 {nomeMesCurto(r.mes).slice(0, 3).toLowerCase()}
               </span>
             </button>
@@ -216,7 +216,7 @@ function ListaMeses({ resumos, cartoes, despesas, mesAberto, setMesAberto }: Lis
 
   return (
     <section aria-labelledby="titulo-lista-meses">
-      <h2 id="titulo-lista-meses" className="pb-2 text-[15px] font-bold">
+      <h2 id="titulo-lista-meses" className="pb-2 font-pixel text-[15px] font-bold">
         Mês a mês
       </h2>
       <ul className="flex flex-col gap-3">
@@ -226,19 +226,24 @@ function ListaMeses({ resumos, cartoes, despesas, mesAberto, setMesAberto }: Lis
             despesas.filter((d) => d.mes === r.mes),
             cartoes
           );
+          // Mês no vermelho: borda vermelha, sem celebração (guia 6).
+          const negativo = r.saldo < 0;
           return (
-            <li key={r.mes} className="rounded-2xl bg-surface shadow-sm">
+            <li
+              key={r.mes}
+              className={`pixel-box p-3 ${negativo ? "[--borda:var(--despesa)]" : ""}`}
+            >
               <div className="flex items-center gap-1">
                 <Link
                   href={`/?mes=${r.mes}`}
-                  className="botao-min min-w-0 flex-1 p-4"
+                  className="botao-min min-w-0 flex-1 p-2"
                   aria-label={`Abrir ${nomeMesAno(r.mes)}`}
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <h3 className="text-[15px] font-bold">{nomeMesAno(r.mes)}</h3>
+                    <h3 className="font-pixel text-[15px] font-bold">{nomeMesAno(r.mes)}</h3>
                     <span
                       className={`text-[15px] font-semibold tabular-nums ${
-                        r.saldo < 0 ? "text-despesa" : "text-previsao"
+                        negativo ? "text-despesa" : "text-previsao"
                       }`}
                     >
                       {formatarBRL(r.saldo)}
@@ -253,18 +258,18 @@ function ListaMeses({ resumos, cartoes, despesas, mesAberto, setMesAberto }: Lis
                   </p>
 
                   <div className="mt-2 flex flex-col gap-1" aria-hidden>
-                    <Barra valor={r.entradas} max={maxBarra} cor="bg-previsao" />
-                    <Barra valor={r.despesas} max={maxBarra} cor="bg-despesa" />
+                    <Barra valor={r.entradas} max={maxBarra} classe="pixel-barra-verde" />
+                    <Barra valor={r.despesas} max={maxBarra} classe="pixel-barra-vermelha" />
                   </div>
 
                   <dl className="mt-2 flex justify-between gap-4 text-xs text-foreground/60">
                     <div className="flex items-center gap-1.5">
-                      <span aria-hidden className="h-2 w-2 rounded-full bg-previsao" />
+                      <span aria-hidden className="h-2 w-2 bg-previsao" />
                       <dt className="sr-only">Entradas</dt>
                       <dd className="tabular-nums">{formatarBRL(r.entradas)}</dd>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <span aria-hidden className="h-2 w-2 rounded-full bg-despesa" />
+                      <span aria-hidden className="h-2 w-2 bg-despesa" />
                       <dt className="sr-only">Despesas</dt>
                       <dd className="tabular-nums">{formatarBRL(r.despesas)}</dd>
                     </div>
@@ -289,13 +294,13 @@ function ListaMeses({ resumos, cartoes, despesas, mesAberto, setMesAberto }: Lis
                     transition={{ duration: 0.25, ease: "easeOut" }}
                     className="overflow-hidden"
                   >
-                    <ul className="flex list-none flex-col gap-1 px-4 pb-4">
+                    <ul className="flex list-none flex-col gap-1 px-2 pt-2 pb-1">
                       {faturas.map((f) => (
                         <li
                           key={f.cartaoId || "sem-cartao"}
-                          className="flex min-w-0 items-center gap-2 rounded-xl bg-background/50 px-3 py-2"
+                          className="pixel-box--fina flex min-w-0 items-center gap-2 bg-background/50 px-3 py-2"
                         >
-                          <IconeBanco nome={f.nome} tamanho={20} className="rounded-[4px]" />
+                          <IconeBanco nome={f.nome} tamanho={20} />
                           <span className="min-w-0 flex-1 truncate text-sm">{f.nome}</span>
                           <span className="shrink-0 text-sm font-semibold tabular-nums text-despesa">
                             {formatarBRL(f.total)}
@@ -330,7 +335,7 @@ function BotaoExpandir({
       onClick={onClick}
       aria-expanded={aberto}
       aria-label={rotulo}
-      className="botao-min m-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-foreground/50 hover:bg-foreground/5"
+      className="botao-min m-1 flex h-10 w-10 shrink-0 items-center justify-center text-foreground/50 hover:text-foreground"
     >
       <motion.span
         aria-hidden
@@ -343,11 +348,11 @@ function BotaoExpandir({
   );
 }
 
-function Barra({ valor, max, cor }: { valor: number; max: number; cor: string }) {
+function Barra({ valor, max, classe }: { valor: number; max: number; classe: string }) {
   const largura = Math.round((valor / max) * 100);
   return (
-    <div className="h-2 w-full overflow-hidden rounded-full bg-foreground/10">
-      <div className={`h-full rounded-full ${cor}`} style={{ width: `${largura}%` }} />
+    <div className="pixel-progresso-trilho h-2 w-full">
+      <div className={`${classe} h-full`} style={{ width: `${largura}%` }} />
     </div>
   );
 }

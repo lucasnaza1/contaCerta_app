@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { IconeBanco } from "@/components/IconeBanco";
+import { LogoContaCerta } from "@/components/Cabecalho";
+import { Mascote } from "@/components/Mascote";
 import { db, salvarConfig } from "@/lib/db";
 import { diaValido, mesAtual } from "@/lib/mes";
 import type { Cartao } from "@/lib/tipos";
@@ -11,9 +13,9 @@ interface CadastroInicialProps {
 }
 
 const inputClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-4 py-2 outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-4 py-2 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
 const inputDiaClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-3 py-2 text-center outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-3 py-2 text-center outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
 
 /** Cadastro rápido: cartões que usa (opcional), com dias da fatura. */
 export function CadastroInicial({ onPronto }: CadastroInicialProps) {
@@ -67,15 +69,15 @@ export function CadastroInicial({ onPronto }: CadastroInicialProps) {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-6 py-10">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-foreground">Conta Certa</h1>
-        <p className="text-sm text-foreground/60">
-          Um passo rápido e você já pode usar o app.
-        </p>
+      {/* Boas-vindas: mascote Animado, logo pixel e slogan (guia 6). */}
+      <div className="flex flex-col items-center gap-2 text-center">
+        <Mascote estado="animado" tamanho={96} alt="Mascote do ContaCerta dando boas-vindas" />
+        <LogoContaCerta className="text-lg" />
+        <p className="font-pixel text-sm text-foreground/60">Planeje. Controle. Conquiste.</p>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <label htmlFor="cartao" className="text-sm font-medium text-foreground">
+      <div className="pixel-box flex flex-col gap-2 p-4">
+        <label htmlFor="cartao" className="font-pixel text-sm font-medium text-foreground">
           Quais cartões você usa?{" "}
           <span className="font-normal text-foreground/50">(opcional)</span>
         </label>
@@ -101,7 +103,7 @@ export function CadastroInicial({ onPronto }: CadastroInicialProps) {
             <button
               type="button"
               onClick={adicionarCartao}
-              className="botao-min shrink-0 rounded-xl bg-menta px-4 py-2 font-semibold text-foreground hover:bg-menta/80"
+              className="pixel-botao pixel-box--fina botao-min shrink-0 bg-menta px-4 py-2 font-pixel text-sm font-semibold text-foreground"
             >
               Adicionar
             </button>
@@ -111,7 +113,7 @@ export function CadastroInicial({ onPronto }: CadastroInicialProps) {
             <div className="min-w-0 flex-1">
               <label
                 htmlFor="fechamento"
-                className="block pb-1 text-xs font-medium text-foreground/60"
+                className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
               >
                 Fatura fecha dia <span className="font-normal">(opcional)</span>
               </label>
@@ -131,7 +133,7 @@ export function CadastroInicial({ onPronto }: CadastroInicialProps) {
             <div className="min-w-0 flex-1">
               <label
                 htmlFor="vencimento"
-                className="block pb-1 text-xs font-medium text-foreground/60"
+                className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
               >
                 Fatura vence dia <span className="font-normal">(opcional)</span>
               </label>
@@ -160,10 +162,10 @@ export function CadastroInicial({ onPronto }: CadastroInicialProps) {
                 <button
                   type="button"
                   onClick={() => setCartoes(cartoes.filter((x) => x.id !== c.id))}
-                  className="botao-min flex items-center gap-2 rounded-full bg-surface py-1.5 pr-3 pl-1.5 text-sm font-medium shadow-sm"
+                  className="botao-min pixel-box--fina flex items-center gap-2 bg-surface py-1.5 pr-3 pl-1.5 text-sm font-medium"
                   aria-label={`Remover cartão ${c.nome}`}
                 >
-                  <IconeBanco nome={c.nome} tamanho={22} className="rounded-full" />
+                  <IconeBanco nome={c.nome} tamanho={22} />
                   {c.nome}
                   {(c.diaFechamento || c.diaVencimento) && (
                     <span className="text-xs font-normal text-foreground/50">
@@ -187,7 +189,7 @@ export function CadastroInicial({ onPronto }: CadastroInicialProps) {
           type="button"
           disabled={salvando}
           onClick={() => finalizar(false)}
-          className="botao-min rounded-xl bg-previsao px-4 py-3 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60"
+          className="pixel-botao pixel-box pixel-box--sombra botao-min bg-previsao px-4 py-3 font-pixel text-base font-semibold text-white hover:opacity-90 disabled:opacity-60"
         >
           {salvando ? "Salvando…" : "Começar"}
         </button>
@@ -195,7 +197,7 @@ export function CadastroInicial({ onPronto }: CadastroInicialProps) {
           type="button"
           disabled={salvando}
           onClick={() => finalizar(true)}
-          className="botao-min rounded-xl px-4 py-2 text-sm font-medium text-foreground/60 hover:text-foreground disabled:opacity-60"
+          className="botao-min px-4 py-2 font-pixel text-sm font-medium text-foreground/60 hover:text-foreground disabled:opacity-60"
         >
           Pular cartões e começar
         </button>

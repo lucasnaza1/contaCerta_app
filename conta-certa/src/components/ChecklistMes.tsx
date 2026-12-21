@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, ChevronDown, Plus, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, Close, Plus, Sliders } from "pixelarticons/react";
 import { EditarLancamento } from "@/components/EditarLancamento";
 import { IconeBanco } from "@/components/IconeBanco";
 import { IconeForma } from "@/components/IconeForma";
@@ -134,7 +134,7 @@ function ItemDespesa({ despesa, cartoes, onEditar }: ItemDespesaProps) {
     <motion.li
       layout={!semMovimento}
       transition={{ duration: 0.25, ease: "easeOut" }}
-      className="border-b border-borda last:border-0"
+      className="border-b border-dashed border-borda/50 last:border-0"
     >
       <button
         type="button"
@@ -143,16 +143,21 @@ function ItemDespesa({ despesa, cartoes, onEditar }: ItemDespesaProps) {
         {...toques}
         className="flex w-full min-w-0 items-center gap-3 py-2.5 text-left"
       >
+        {/* Caixa de marcar quadrada de 28px com check pixel (guia 4.2). */}
         <span
           role="img"
           aria-label={despesa.paga ? "Paga" : "A pagar"}
-          className={`botao-min flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-xl border-2 ${
+          className={`botao-min pixel-box--fina pixel-box--fina-ink flex h-7 w-7 shrink-0 items-center justify-center self-center ${
             despesa.paga
-              ? "border-despesa bg-despesa text-white"
-              : "border-borda bg-surface text-despesa"
+              ? "bg-previsao text-white"
+              : "bg-surface text-despesa"
           }`}
         >
-          {despesa.paga ? <Check aria-hidden className="h-5 w-5" strokeWidth={2.5} /> : <IconeForma forma={despesa.forma} className="h-5 w-5" />}
+          {despesa.paga ? (
+            <Check aria-hidden className="h-4 w-4" />
+          ) : (
+            <IconeForma forma={despesa.forma} className="h-4 w-4" />
+          )}
         </span>
         <span className="min-w-0 flex-1">
           <NomeRiscado texto={`${despesa.descricao}${parcela}`} riscado={despesa.paga} />
@@ -163,7 +168,7 @@ function ItemDespesa({ despesa, cartoes, onEditar }: ItemDespesaProps) {
           >
             {nomeCartao ? (
               <>
-                <IconeBanco nome={nomeCartao} tamanho={14} className="rounded-[4px]" />
+                <IconeBanco nome={nomeCartao} tamanho={14} />
                 <span className="truncate">{nomeCartao}</span>
               </>
             ) : despesa.forma === "cartao" ? (
@@ -212,7 +217,7 @@ function ItemEntrada({ entrada, onEditar }: ItemEntradaProps) {
     <motion.li
       layout={!semMovimento}
       transition={{ duration: 0.25, ease: "easeOut" }}
-      className="border-b border-borda last:border-0"
+      className="border-b border-dashed border-borda/50 last:border-0"
     >
       <button
         type="button"
@@ -224,13 +229,17 @@ function ItemEntrada({ entrada, onEditar }: ItemEntradaProps) {
         <span
           role="img"
           aria-label={entrada.recebida ? "Recebida" : "A receber"}
-          className={`botao-min flex h-11 w-11 shrink-0 items-center justify-center self-center rounded-xl border-2 ${
+          className={`botao-min pixel-box--fina pixel-box--fina-ink flex h-7 w-7 shrink-0 items-center justify-center self-center ${
             entrada.recebida
-              ? "border-previsao bg-previsao text-white"
-              : "border-borda bg-surface text-previsao"
+              ? "bg-previsao text-white"
+              : "bg-surface text-previsao"
           }`}
         >
-          {entrada.recebida ? <Check aria-hidden className="h-5 w-5" strokeWidth={2.5} /> : <Plus aria-hidden className="h-5 w-5" strokeWidth={2.5} />}
+          {entrada.recebida ? (
+            <Check aria-hidden className="h-4 w-4" />
+          ) : (
+            <Plus aria-hidden className="h-4 w-4" />
+          )}
         </span>
         <span className="min-w-0 flex-1">
           <NomeRiscado texto={`${entrada.descricao}${parcela}`} riscado={entrada.recebida} />
@@ -252,11 +261,11 @@ function ItemEntrada({ entrada, onEditar }: ItemEntradaProps) {
   );
 }
 
-/** Badge com dia de fechamento/vencimento da fatura. */
+/** Chip com dia de fechamento/vencimento da fatura (guia 3.3). */
 function BadgeDia({ tipo, dia }: { tipo: "fecha" | "vence"; dia: number }) {
   return (
     <span
-      className={`rounded-full px-2 py-0.5 text-xs font-medium ${
+      className={`pixel-box--fina px-1.5 py-0.5 text-[11px] font-semibold ${
         tipo === "fecha"
           ? "bg-previsao/10 text-previsao"
           : "bg-despesa/10 text-despesa"
@@ -285,18 +294,18 @@ function CartaoFatura({ fatura, cartoes, onEditar }: CartaoFaturaProps) {
     : undefined;
 
   return (
-    <li className="rounded-2xl bg-surface shadow-sm">
+    <li className="pixel-box p-3">
       <button
         type="button"
         onClick={() => setAberta(!aberta)}
         aria-expanded={aberta}
         aria-controls={`fatura-${fatura.cartaoId || "sem-cartao"}`}
-        className="botao-min flex w-full min-w-0 items-center gap-3 p-4 text-left"
+        className="botao-min flex w-full min-w-0 items-center gap-3 text-left"
       >
         <IconeBanco nome={fatura.nome} tamanho={36} />
         <span className="min-w-0 flex-1">
           <span className="flex items-baseline justify-between gap-2">
-            <span className="min-w-0 truncate text-[15px] font-semibold">{fatura.nome}</span>
+            <span className="min-w-0 truncate font-pixel text-[15px] font-semibold">{fatura.nome}</span>
             <span
               className={`shrink-0 text-[15px] font-semibold tabular-nums ${
                 tudoPago ? "text-neutra" : "text-despesa"
@@ -322,7 +331,7 @@ function CartaoFatura({ fatura, cartoes, onEditar }: CartaoFaturaProps) {
         <motion.span
           aria-hidden
           animate={{ rotate: aberta ? 180 : 0 }}
-          transition={semMovimento ? { duration: 0 } : { duration: 0.2 }}
+          transition={semMovimento ? { duration: 0 } : { duration: 0.2 } }
           className="shrink-0 text-foreground/40"
         >
           <ChevronDown className="h-5 w-5" />
@@ -339,7 +348,7 @@ function CartaoFatura({ fatura, cartoes, onEditar }: CartaoFaturaProps) {
             transition={{ duration: 0.25, ease: "easeOut" }}
             className="overflow-hidden"
           >
-            <ul className="list-none px-4 pb-2">
+            <ul className="list-none pt-1">
               {fatura.despesas.map((d) => (
                 <ItemDespesa
                   key={d.id}
@@ -365,7 +374,7 @@ interface ChecklistMesProps {
 }
 
 const selectClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-3 py-2 text-sm outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-3 py-2 text-sm outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
 const DIAS = Array.from({ length: 31 }, (_, i) => i + 1);
 
 export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: ChecklistMesProps) {
@@ -382,6 +391,11 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
 
   const doMesDespesas = despesas.filter((d) => d.mes === mes);
   const doMesEntradas = entradas.filter((e) => e.mes === mes);
+
+  // Barra "X de Y pagas" (guia 4.2): contas do mês inteiro, sem filtro.
+  const totalContas = doMesDespesas.length;
+  const contasPagas = doMesDespesas.filter((d) => d.paga).length;
+  const tudoPago = totalContas > 0 && contasPagas === totalContas;
 
   const temFiltroValorVenc = diaVenc !== "" || valorMin > 0 || valorMax > 0;
   const temFiltroQualquer = temFiltroValorVenc || ordem !== "";
@@ -429,14 +443,14 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
         <div
           role="group"
           aria-label="Filtrar por banco"
-          className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex gap-1 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           <FiltroChip ativo={filtro === ""} onClick={() => setFiltro("")}>
             Todos
           </FiltroChip>
           {faturas.map((f) => (
             <FiltroChip key={f.cartaoId || "sem-cartao"} ativo={filtro === f.cartaoId} onClick={() => setFiltro(f.cartaoId)}>
-              <IconeBanco nome={f.nome} tamanho={18} className="rounded-[4px]" />
+              <IconeBanco nome={f.nome} tamanho={18} />
               {f.nome}
             </FiltroChip>
           ))}
@@ -454,13 +468,13 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
             onClick={() => setFiltrosAbertos(!filtrosAbertos)}
             aria-expanded={filtrosAbertos}
             aria-controls="painel-filtros"
-            className={`botao-min flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+            className={`botao-min pixel-box--fina flex items-center gap-1.5 px-3 py-1.5 font-pixel text-xs font-semibold transition-colors ${
               temFiltroQualquer
-                ? "border-previsao bg-previsao text-white"
-                : "border-borda bg-surface text-foreground/60 hover:text-foreground"
+                ? "bg-previsao text-white"
+                : "bg-surface text-foreground/60 hover:text-foreground"
             }`}
           >
-            <SlidersHorizontal aria-hidden className="h-3.5 w-3.5" />
+            <Sliders aria-hidden className="h-3.5 w-3.5" />
             Filtros
             {temFiltroQualquer && (
               <span
@@ -479,7 +493,7 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
                 }}
                 className="flex items-center"
               >
-                <X aria-hidden className="h-3.5 w-3.5" />
+                <Close aria-hidden className="h-3.5 w-3.5" />
               </span>
             )}
           </button>
@@ -495,12 +509,12 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
                 transition={{ duration: 0.2, ease: "easeOut" }}
                 className="overflow-hidden"
               >
-                <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-sm">
+                <div className="pixel-box mt-2 flex flex-col gap-3 p-4">
                   <div className="flex flex-wrap items-end gap-2">
                     <div className="min-w-0 flex-[2] basis-32">
                       <label
                         htmlFor="filtro-vencimento"
-                        className="block pb-1 text-xs font-medium text-foreground/60"
+                        className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
                       >
                         Vence no dia (despesas)
                       </label>
@@ -521,7 +535,7 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
                     <div className="min-w-0 flex-[2] basis-28">
                       <label
                         htmlFor="filtro-ordem"
-                        className="block pb-1 text-xs font-medium text-foreground/60"
+                        className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
                       >
                         Ordenar por valor
                       </label>
@@ -541,7 +555,7 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
                     <div className="min-w-0 flex-[2] basis-28">
                       <label
                         htmlFor="filtro-valor-min"
-                        className="block pb-1 text-xs font-medium text-foreground/60"
+                        className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
                       >
                         Valor mínimo
                       </label>
@@ -561,7 +575,7 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
                     <div className="min-w-0 flex-[2] basis-28">
                       <label
                         htmlFor="filtro-valor-max"
-                        className="block pb-1 text-xs font-medium text-foreground/60"
+                        className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
                       >
                         Valor máximo
                       </label>
@@ -582,7 +596,7 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
                       <button
                         type="button"
                         onClick={limparFiltros}
-                        className="botao-min shrink-0 rounded-xl px-3 py-2 text-sm font-medium text-foreground/60 hover:text-foreground"
+                        className="botao-min shrink-0 px-3 py-2 font-pixel text-sm font-medium text-foreground/60 hover:text-foreground"
                       >
                         Limpar
                       </button>
@@ -599,17 +613,45 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
         </section>
       )}
 
-      <section
-        aria-label="Contas do mês"
-        className="rounded-2xl bg-surface px-4 py-2 shadow-sm"
-      >
+      <section aria-label="Contas do mês" className="pixel-box px-4 py-3">
+        {/* Barra de progresso "X de Y pagas" (guia 4.2 e 6). */}
+        {!vazio && (
+          <header className="pb-3">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="font-pixel text-sm font-bold">Contas do mês</h2>
+              <span className="text-xs font-medium tabular-nums text-foreground/60">
+                {contasPagas} de {totalContas} pagas
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Contas pagas do mês"
+              aria-valuemin={0}
+              aria-valuemax={totalContas}
+              aria-valuenow={contasPagas}
+              className="pixel-progresso-trilho mt-2 h-3 w-full"
+            >
+              <div
+                className="pixel-progresso-preenchimento h-full transition-[width] duration-300"
+                style={{ width: `${Math.round((contasPagas / totalContas) * 100)}%` }}
+              />
+            </div>
+            {tudoPago && (
+              <p className="pt-2 font-pixel text-sm font-semibold text-previsao">
+                Conquista! Todas as contas do mês estão pagas.
+              </p>
+            )}
+          </header>
+        )}
+
         {vazio ? (
           <div className="flex flex-col items-center gap-2 py-10 text-center">
             <p className="text-[15px] font-medium text-foreground/70">
               Nada por aqui ainda
             </p>
             <p className="max-w-60 text-sm text-foreground/50">
-              Toque no botão + para adicionar as contas de {nomeMesCurto(mes).toLowerCase()}.
+              Que tal começar pela primeira conta? Toque no botão + para adicionar as
+              contas de {nomeMesCurto(mes).toLowerCase()}.
             </p>
           </div>
         ) : temFiltroValorVenc ? (
@@ -626,7 +668,7 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
                 <button
                   type="button"
                   onClick={limparFiltros}
-                  className="rounded-full px-3 py-1 text-xs font-medium text-previsao hover:bg-menta/20"
+                  className="botao-min font-pixel px-3 py-1.5 text-xs font-medium text-previsao hover:bg-menta/20"
                 >
                   Limpar filtros
                 </button>
@@ -653,7 +695,7 @@ export function ChecklistMes({ mes, mesRef, despesas, entradas, cartoes }: Check
           <>
             {/* Consolidado de faturas por cartão (expansível) */}
             {faturasVisiveis.length > 0 && (
-              <ul className="flex list-none flex-col gap-2 py-2">
+              <ul className="flex list-none flex-col gap-2 pb-1">
                 {faturasVisiveis.map((f) => (
                   <CartaoFatura
                     key={f.cartaoId || "sem-cartao"}
@@ -717,10 +759,10 @@ function FiltroChip({
       type="button"
       onClick={onClick}
       aria-pressed={ativo}
-      className={`botao-min flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+      className={`botao-min pixel-box--fina flex shrink-0 items-center gap-1.5 px-3 py-1.5 font-pixel text-xs font-semibold transition-colors ${
         ativo
-          ? "border-previsao bg-previsao text-white"
-          : "border-borda bg-surface text-foreground/60 hover:text-foreground"
+          ? "bg-previsao text-white"
+          : "bg-surface text-foreground/60 hover:text-foreground"
       }`}
     >
       {children}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Download, Pencil, Trash2, Upload } from "lucide-react";
+import { Download, Pencil, Trash, Upload } from "pixelarticons/react";
 import { Abas } from "@/components/Abas";
 import { IconeBanco } from "@/components/IconeBanco";
 import { exportarBackup, lerBackup, type ResumoBackup } from "@/lib/db";
@@ -12,9 +12,11 @@ import { useDados } from "@/lib/useDados";
 import { useModoEscuro } from "@/lib/useModoEscuro";
 
 const inputClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-4 py-2.5 text-[15px] outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-4 py-2.5 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
 const inputDiaClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-3 py-2.5 text-center text-[15px] outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-3 py-2.5 text-center text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
+const botaoAcao =
+  "pixel-botao pixel-box--fina botao-min inline-flex items-center justify-center gap-2 px-4 py-2.5 font-pixel text-sm font-semibold";
 
 /** Estado do formulário de cartão (usado no cadastro e na edição). */
 interface FormCartao {
@@ -55,7 +57,7 @@ export default function PaginaAjustes() {
     return (
       <div className="flex flex-1 flex-col">
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-6">
-          <h1 className="pb-4 text-lg font-bold">Ajustes</h1>
+          <h1 className="pb-4 font-pixel text-lg font-bold">Ajustes</h1>
           <p className="text-sm text-foreground/60">
             Faça o cadastro inicial na tela Mês para começar.
           </p>
@@ -184,15 +186,15 @@ export default function PaginaAjustes() {
   return (
     <div className="flex flex-1 flex-col">
       <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-6">
-        <h1 className="pb-4 text-lg font-bold">Ajustes</h1>
+        <h1 className="pb-4 font-pixel text-lg font-bold">Ajustes</h1>
 
         <div className="flex flex-col gap-6">
           {/* Aparência */}
           <section aria-labelledby="titulo-aparencia" className="flex flex-col gap-2">
-            <h2 id="titulo-aparencia" className="text-[15px] font-bold">
+            <h2 id="titulo-aparencia" className="font-pixel text-[15px] font-bold">
               Aparência
             </h2>
-            <label className="flex items-center justify-between gap-3 rounded-2xl bg-surface p-4 shadow-sm">
+            <label className="pixel-box flex items-center justify-between gap-3 p-4">
               <span className="text-[15px] font-medium">Modo escuro</span>
               <span className="relative inline-flex">
                 <input
@@ -202,13 +204,14 @@ export default function PaginaAjustes() {
                   className="peer sr-only"
                   aria-label="Ativar modo escuro"
                 />
+                {/* Trilha e knob quadrados (sem border-radius, guia 3.5). */}
                 <span
                   aria-hidden
-                  className="h-7 w-12 rounded-full border-2 border-borda bg-background transition-colors peer-checked:border-previsao peer-checked:bg-previsao peer-focus-visible:ring-2 peer-focus-visible:ring-menta"
+                  className="h-7 w-12 border-2 border-borda bg-background transition-colors peer-checked:border-previsao peer-checked:bg-previsao peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-menta"
                 />
                 <span
                   aria-hidden
-                  className="absolute top-1 left-1 h-5 w-5 rounded-full bg-foreground/70 shadow transition-transform peer-checked:translate-x-5 peer-checked:bg-white"
+                  className="absolute top-1 left-1 h-5 w-5 bg-foreground/70 transition-transform peer-checked:translate-x-5 peer-checked:bg-white"
                 />
               </span>
             </label>
@@ -216,10 +219,10 @@ export default function PaginaAjustes() {
 
           {/* Cartões */}
           <section aria-labelledby="titulo-cartoes" className="flex flex-col gap-2">
-            <h2 id="titulo-cartoes" className="text-[15px] font-bold">
+            <h2 id="titulo-cartoes" className="font-pixel text-[15px] font-bold">
               Cartões
             </h2>
-            <ul className="flex flex-col gap-1 rounded-2xl bg-surface p-4 shadow-sm">
+            <ul className="pixel-box flex flex-col gap-1 p-4">
               {cartoes.length === 0 ? (
                 <li className="text-sm text-foreground/50">Nenhum cartão cadastrado.</li>
               ) : (
@@ -227,11 +230,11 @@ export default function PaginaAjustes() {
                   <li key={c.id} className="flex flex-col gap-2 py-1">
                     {editandoId === c.id ? (
                       /* Edição inline: nome + dias da fatura em um formulário só */
-                      <div className="flex flex-col gap-2 rounded-xl bg-background/60 p-3">
+                      <div className="flex flex-col gap-2 pixel-box--fina bg-background/60 p-3">
                         <div className="flex flex-col gap-1">
                           <label
                             htmlFor={`editar-nome-${c.id}`}
-                            className="text-xs font-medium text-foreground/60"
+                            className="font-pixel text-xs font-medium text-foreground/60"
                           >
                             Nome
                           </label>
@@ -249,7 +252,7 @@ export default function PaginaAjustes() {
                           <div className="w-28">
                             <label
                               htmlFor={`editar-fechamento-${c.id}`}
-                              className="text-xs font-medium text-foreground/60"
+                              className="font-pixel text-xs font-medium text-foreground/60"
                             >
                               Fecha dia
                             </label>
@@ -270,7 +273,7 @@ export default function PaginaAjustes() {
                           <div className="w-28">
                             <label
                               htmlFor={`editar-vencimento-${c.id}`}
-                              className="text-xs font-medium text-foreground/60"
+                              className="font-pixel text-xs font-medium text-foreground/60"
                             >
                               Vence dia
                             </label>
@@ -291,14 +294,14 @@ export default function PaginaAjustes() {
                           <button
                             type="button"
                             onClick={salvarEdicao}
-                            className="botao-min shrink-0 rounded-xl bg-menta px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-menta/80"
+                            className="pixel-botao pixel-box--fina botao-min shrink-0 bg-menta px-4 py-2.5 font-pixel text-sm font-semibold text-foreground"
                           >
                             Salvar
                           </button>
                           <button
                             type="button"
                             onClick={() => setEditandoId(null)}
-                            className="botao-min shrink-0 rounded-xl px-3 py-2.5 text-sm font-medium text-foreground/60 hover:text-foreground"
+                            className="botao-min shrink-0 px-3 py-2.5 font-pixel text-sm font-medium text-foreground/60 hover:text-foreground"
                           >
                             Cancelar
                           </button>
@@ -316,7 +319,7 @@ export default function PaginaAjustes() {
                               type="button"
                               onClick={() => abrirEdicao(c.id)}
                               aria-label={`Editar ${c.nome}`}
-                              className="botao-min rounded-full px-2 text-foreground/50 hover:text-foreground"
+                              className="botao-min px-2 text-foreground/50 hover:text-foreground"
                             >
                               <Pencil aria-hidden className="h-4 w-4" />
                             </button>
@@ -324,21 +327,21 @@ export default function PaginaAjustes() {
                               type="button"
                               onClick={() => aoRemoverCartao(c.id, c.nome)}
                               aria-label={`Remover ${c.nome}`}
-                              className="botao-min rounded-full px-2 text-foreground/40 hover:text-despesa"
+                              className="botao-min px-2 text-foreground/40 hover:text-despesa"
                             >
-                              <Trash2 aria-hidden className="h-4 w-4" />
+                              <Trash aria-hidden className="h-4 w-4" />
                             </button>
                           </span>
                         </div>
                         {(c.diaFechamento || c.diaVencimento) && (
                           <p className="flex flex-wrap gap-1.5 text-xs text-foreground/50">
                             {c.diaFechamento && (
-                              <span className="rounded-full bg-previsao/10 px-2 py-0.5 font-medium text-previsao">
+                              <span className="pixel-box--fina bg-previsao/10 px-2 py-0.5 font-medium text-previsao">
                                 fecha dia {c.diaFechamento}
                               </span>
                             )}
                             {c.diaVencimento && (
-                              <span className="rounded-full bg-despesa/10 px-2 py-0.5 font-medium text-despesa">
+                              <span className="pixel-box--fina bg-despesa/10 px-2 py-0.5 font-medium text-despesa">
                                 vence dia {c.diaVencimento}
                               </span>
                             )}
@@ -352,9 +355,9 @@ export default function PaginaAjustes() {
             </ul>
 
             {/* Cadastro: nome + dias da fatura no ato */}
-            <div className="flex flex-col gap-2 rounded-2xl bg-surface p-4 shadow-sm">
+            <div className="pixel-box flex flex-col gap-2 p-4">
               <div className="flex flex-col gap-1">
-                <label htmlFor="novo-cartao" className="text-sm font-medium">
+                <label htmlFor="novo-cartao" className="font-pixel text-sm font-medium">
                   Novo cartão
                 </label>
                 <input
@@ -379,7 +382,7 @@ export default function PaginaAjustes() {
                 <div className="w-28">
                   <label
                     htmlFor="novo-fechamento"
-                    className="block pb-1 text-xs font-medium text-foreground/60"
+                    className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
                   >
                     Fecha dia
                   </label>
@@ -398,7 +401,7 @@ export default function PaginaAjustes() {
                 <div className="w-28">
                   <label
                     htmlFor="novo-vencimento"
-                    className="block pb-1 text-xs font-medium text-foreground/60"
+                    className="block pb-1 font-pixel text-xs font-medium text-foreground/60"
                   >
                     Vence dia
                   </label>
@@ -417,7 +420,7 @@ export default function PaginaAjustes() {
                 <button
                   type="button"
                   onClick={aoAdicionarCartao}
-                  className="botao-min shrink-0 rounded-xl bg-menta px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-menta/80"
+                  className="pixel-botao pixel-box--fina botao-min shrink-0 bg-menta px-4 py-2.5 font-pixel text-sm font-semibold text-foreground"
                 >
                   Adicionar
                 </button>
@@ -427,7 +430,7 @@ export default function PaginaAjustes() {
 
           {/* Backup */}
           <section aria-labelledby="titulo-backup" className="flex flex-col gap-2">
-            <h2 id="titulo-backup" className="text-[15px] font-bold">
+            <h2 id="titulo-backup" className="font-pixel text-[15px] font-bold">
               Backup
             </h2>
             <p className="text-xs text-foreground/50">
@@ -441,7 +444,7 @@ export default function PaginaAjustes() {
               <button
                 type="button"
                 onClick={baixarBackup}
-                className="botao-min inline-flex items-center justify-center gap-2 rounded-xl bg-previsao px-4 py-2.5 text-sm font-semibold text-white"
+                className={`${botaoAcao} bg-previsao text-white`}
               >
                 <Download aria-hidden className="h-4 w-4" />
                 Exportar
@@ -449,7 +452,7 @@ export default function PaginaAjustes() {
               <button
                 type="button"
                 onClick={() => inputArquivo.current?.click()}
-                className="botao-min inline-flex items-center justify-center gap-2 rounded-xl border border-borda bg-surface px-4 py-2.5 text-sm font-semibold text-foreground/70"
+                className={`${botaoAcao} bg-surface text-foreground/70`}
               >
                 <Upload aria-hidden className="h-4 w-4" />
                 Importar
@@ -472,9 +475,9 @@ export default function PaginaAjustes() {
               <div
                 role="alertdialog"
                 aria-labelledby="importar-titulo"
-                className="flex flex-col gap-3 rounded-2xl border-2 border-despesa/60 bg-surface p-4 shadow-sm"
+                className="pixel-box flex flex-col gap-3 p-4 [--borda:var(--despesa)]"
               >
-                <h3 id="importar-titulo" className="text-[15px] font-bold text-despesa">
+                <h3 id="importar-titulo" className="font-pixel text-[15px] font-bold text-despesa">
                   Substituir todos os dados?
                 </h3>
                 <p className="text-sm text-foreground/70">
@@ -487,7 +490,7 @@ export default function PaginaAjustes() {
                     type="button"
                     onClick={confirmarImportacao}
                     disabled={importando}
-                    className="botao-min flex-1 rounded-xl bg-despesa px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                    className="pixel-botao pixel-box--fina botao-min flex-1 bg-despesa px-4 py-2 font-pixel text-sm font-semibold text-white disabled:opacity-60"
                   >
                     {importando ? "Importando…" : "Sim, importar"}
                   </button>
@@ -495,7 +498,7 @@ export default function PaginaAjustes() {
                     type="button"
                     onClick={() => setPrevia(null)}
                     disabled={importando}
-                    className="botao-min flex-1 rounded-xl border border-borda bg-surface px-4 py-2 text-sm font-semibold"
+                    className="pixel-box--fina botao-min flex-1 bg-surface px-4 py-2 font-pixel text-sm font-semibold"
                   >
                     Cancelar
                   </button>

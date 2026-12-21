@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "pixelarticons/react";
 import { Abas } from "@/components/Abas";
 import { CampoValor } from "@/components/CampoValor";
+import { Mascote } from "@/components/Mascote";
 import { db } from "@/lib/db";
 import { calcularSobra, resumirMes, simularEconomia, type Simulacao } from "@/lib/calculos";
 import { formatarBRL } from "@/lib/dinheiro";
@@ -11,7 +13,7 @@ import type { FixaExterna } from "@/lib/tipos";
 import { useDados } from "@/lib/useDados";
 
 const inputClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-4 py-2.5 text-[15px] outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-4 py-2.5 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
 
 const OPCOES_MESES = Array.from({ length: 24 }, (_, i) => i + 1);
 
@@ -42,7 +44,7 @@ export default function PaginaSimular() {
     return (
       <div className="flex flex-1 flex-col">
         <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-6">
-          <h1 className="pb-4 text-lg font-bold">Simular</h1>
+          <h1 className="pb-4 font-pixel text-lg font-bold">Simular</h1>
           <p className="text-sm text-foreground/60">
             Faça o cadastro inicial na tela Mês para começar.
           </p>
@@ -82,14 +84,16 @@ export default function PaginaSimular() {
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <main className="mx-auto w-full max-w-md min-w-0 flex-1 px-4 pt-4 pb-6">
-        <h1 className="pb-4 text-lg font-bold">Simular</h1>
+        <h1 className="pb-4 font-pixel text-lg font-bold">Simular</h1>
 
         {/* Simulação de economia */}
         <section aria-labelledby="titulo-simulacao" className="pb-6">
-          <h2 id="titulo-simulacao" className="pb-2 text-[15px] font-bold">
+          <h2 id="titulo-simulacao" className="flex items-center gap-2 pb-2 font-pixel text-[15px] font-bold">
+            {/* Mascote Pensando em simulações e cálculos (guia 5.1). */}
+            <Mascote estado="pensando" tamanho={36} />
             Quanto guardar por mês
           </h2>
-          <div className="flex flex-col gap-4 rounded-2xl bg-surface p-4 shadow-sm">
+          <div className="pixel-box flex flex-col gap-4 p-4">
             <CampoValor
               id="valor-alvo"
               label="Quero juntar"
@@ -102,7 +106,7 @@ export default function PaginaSimular() {
             />
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="n-meses" className="text-sm font-medium">
+              <label htmlFor="n-meses" className="font-pixel text-sm font-medium">
                 Em quantos meses
               </label>
               <select
@@ -120,7 +124,7 @@ export default function PaginaSimular() {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label htmlFor="mes-inicial" className="text-sm font-medium">
+              <label htmlFor="mes-inicial" className="font-pixel text-sm font-medium">
                 Começando em
               </label>
               <div className="flex items-center gap-2">
@@ -128,11 +132,9 @@ export default function PaginaSimular() {
                   type="button"
                   onClick={() => setMesInicial(somarMes(mesInicial, -1))}
                   aria-label="Mês anterior"
-                  className="botao-min shrink-0 rounded-full hover:bg-foreground/5"
+                  className="botao-min flex shrink-0 items-center justify-center text-foreground/70 hover:text-foreground"
                 >
-                  <span aria-hidden className="text-xl">
-                    ‹
-                  </span>
+                  <ChevronLeft aria-hidden className="h-6 w-6" />
                 </button>
                 <input
                   id="mes-inicial"
@@ -145,16 +147,14 @@ export default function PaginaSimular() {
                   type="button"
                   onClick={() => setMesInicial(somarMes(mesInicial, 1))}
                   aria-label="Próximo mês"
-                  className="botao-min shrink-0 rounded-full hover:bg-foreground/5"
+                  className="botao-min flex shrink-0 items-center justify-center text-foreground/70 hover:text-foreground"
                 >
-                  <span aria-hidden className="text-xl">
-                    ›
-                  </span>
+                  <ChevronRight aria-hidden className="h-6 w-6" />
                 </button>
               </div>
             </div>
 
-            <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-foreground/60">
+            <label className="flex min-w-0 flex-col gap-1 font-pixel text-xs font-medium text-foreground/60">
               Rendimento: {rendimento.toLocaleString("pt-BR")}% a.m. (opcional)
               <input
                 type="range"
@@ -192,14 +192,14 @@ export default function PaginaSimular() {
                 </p>
 
                 {/* Cenário mês a mês */}
-                <div className="overflow-hidden rounded-xl border border-borda">
+                <div className="pixel-box--fina overflow-x-auto">
                   <table className="w-full text-sm">
                     <caption className="sr-only">
                       Simulação mês a mês de {nomeMesAno(simulacao.meses[0]?.mes ?? mesInicial)} a{" "}
                       {nomeMesAno(simulacao.mesFinal)}
                     </caption>
                     <thead>
-                      <tr className="bg-foreground/5 text-left text-xs text-foreground/60">
+                      <tr className="bg-foreground/5 text-left font-pixel text-xs text-foreground/60">
                         <th scope="col" className="px-3 py-2 font-medium">
                           Mês
                         </th>
@@ -218,7 +218,7 @@ export default function PaginaSimular() {
                     </thead>
                     <tbody>
                       {simulacao.meses.map((m) => (
-                        <tr key={m.mes} className="border-t border-borda">
+                        <tr key={m.mes} className="border-t border-dashed border-borda/50">
                           <td className="px-3 py-2">{nomeMesAno(m.mes)}</td>
                           <td className="px-3 py-2 text-right tabular-nums">
                             {formatarBRL(m.deposito)}
@@ -247,10 +247,10 @@ export default function PaginaSimular() {
 
         {/* Fixas de fora: base da sobra usada na simulação */}
         <section aria-labelledby="titulo-fixas">
-          <h2 id="titulo-fixas" className="pb-2 text-[15px] font-bold">
+          <h2 id="titulo-fixas" className="pb-2 font-pixel text-[15px] font-bold">
             Despesas fixas fora do app
           </h2>
-          <div className="flex flex-col gap-2 rounded-2xl bg-surface p-4 shadow-sm">
+          <div className="pixel-box flex flex-col gap-2 p-4">
             <p className="text-xs text-foreground/50">
               {nomeMesAno(mesRef)}: {formatarBRL(resumoAtual.entradas)} de entradas −{" "}
               {formatarBRL(resumoAtual.despesas)} de despesas do app −{" "}
@@ -260,7 +260,7 @@ export default function PaginaSimular() {
             {fixasExternas.length > 0 && (
               <ul className="flex flex-col gap-1">
                 {fixasExternas.map((f) => (
-                  <li key={f.id} className="flex min-w-0 items-center justify-between gap-2 text-sm">
+                  <li key={f.id} className="flex min-w-0 items-center justify-between gap-2 border-b border-dashed border-borda/50 pb-1 text-sm last:border-0">
                     <span className="min-w-0 truncate">
                       {f.nome} · <span className="tabular-nums">{formatarBRL(f.valor)}</span>
                     </span>
@@ -268,7 +268,7 @@ export default function PaginaSimular() {
                       type="button"
                       onClick={() => removerFixa(f.id)}
                       aria-label={`Remover ${f.nome}`}
-                      className="botao-min shrink-0 rounded-full px-2 text-foreground/40 hover:text-despesa"
+                      className="botao-min shrink-0 px-2 text-foreground/40 hover:text-despesa"
                     >
                       <span aria-hidden>×</span>
                     </button>
@@ -278,7 +278,7 @@ export default function PaginaSimular() {
             )}
             <div className="flex flex-wrap items-end gap-2">
               <div className="min-w-0 flex-[3] basis-40">
-                <label htmlFor="nome-fixa" className="text-sm font-medium">
+                <label htmlFor="nome-fixa" className="font-pixel text-sm font-medium">
                   Nome
                 </label>
                 <input
@@ -306,7 +306,7 @@ export default function PaginaSimular() {
               <button
                 type="button"
                 onClick={adicionarFixa}
-                className="botao-min shrink-0 rounded-xl bg-menta px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-menta/80"
+                className="pixel-botao pixel-box--fina botao-min shrink-0 bg-menta px-4 py-2.5 font-pixel text-sm font-semibold text-foreground hover:opacity-90"
               >
                 Adicionar
               </button>

@@ -1,6 +1,16 @@
 // Service worker do Conta Certa: cacheia o app inteiro para uso offline.
-const CACHE = "conta-certa-v2";
-const CORE = ["/"];
+// v3: identidade pixel — pré-carrega também os sprites do mascote (guia 9).
+const CACHE = "conta-certa-v3";
+const CORE = [
+  "/",
+  "/mascote/feliz.png",
+  "/mascote/animado.png",
+  "/mascote/pensando.png",
+  "/mascote/organizando.png",
+  "/mascote/conquista.png",
+  "/mascote/descansando.png",
+  "/brand/logo.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

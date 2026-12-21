@@ -20,6 +20,7 @@ interface CampoValorProps {
  * Campo de dinheiro com máscara bancária pt-BR: os 2 últimos dígitos
  * digitados são os centavos ("100" -> "1,00"), então não é preciso tocar
  * na vírgula. O texto é derivado de `centavos` (sem estado local).
+ * Valor em fonte legível com números tabulares (guia 3.4), caixa pixel 2px.
  */
 export function CampoValor({
   id,
@@ -34,7 +35,7 @@ export function CampoValor({
 }: CampoValorProps) {
   return (
     <div className={`flex flex-col gap-1 ${className ?? ""}`}>
-      <label htmlFor={id} className="text-sm font-medium">
+      <label htmlFor={id} className="font-pixel text-sm font-medium">
         {label}
       </label>
       <div className="relative">
@@ -58,8 +59,8 @@ export function CampoValor({
           placeholder="0,00"
           aria-invalid={!!erro || undefined}
           aria-describedby={erro ? `${id}-erro` : descricao ? `${id}-descricao` : undefined}
-          className={`botao-min w-full min-w-0 rounded-xl border bg-campo py-2.5 pr-4 pl-14 text-[15px] font-semibold tabular-nums outline-none placeholder:font-normal placeholder:text-foreground/45 focus:border-previsao focus:ring-2 focus:ring-menta ${
-            erro ? "border-despesa" : "border-borda"
+          className={`botao-min pixel-box--fina w-full min-w-0 bg-campo py-2.5 pr-4 pl-14 text-[15px] font-semibold tabular-nums outline-none placeholder:font-normal placeholder:text-foreground/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao ${
+            erro ? "[--borda:var(--despesa)]" : ""
           }`}
         />
       </div>

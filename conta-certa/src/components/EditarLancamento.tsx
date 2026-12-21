@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Barcode, CreditCard, Plus, QrCode, Trash2 } from "lucide-react";
+import { Barcode, CreditCard, Plus, QrCode, Trash } from "pixelarticons/react";
 import { CampoValor } from "@/components/CampoValor";
 import { IconeBanco } from "@/components/IconeBanco";
 import { editarDespesa, editarEntrada, excluirDespesa, excluirEntrada } from "@/lib/repositorio";
@@ -10,7 +10,9 @@ import { diaValido, nomeMes, somarMes } from "@/lib/mes";
 import type { Cartao, Despesa, Entrada, Forma } from "@/lib/tipos";
 
 const inputClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-4 py-2.5 text-[15px] outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-4 py-2.5 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
+const botaoPrimario =
+  "pixel-botao pixel-box botao-min w-full bg-previsao px-4 py-3 font-pixel text-base font-semibold text-white hover:opacity-90 disabled:opacity-60";
 
 interface EditarLancamentoProps {
   despesa: Despesa | null;
@@ -166,30 +168,30 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
         aria-modal="true"
         aria-label={eDespesa ? "Editar despesa" : "Editar entrada"}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-background px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl"
+        className="pixel-box max-h-[85dvh] w-full max-w-md overflow-y-auto bg-background px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]"
       >
-        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-foreground/15" aria-hidden />
+        <div className="mx-auto mb-3 h-1.5 w-10 bg-foreground/15" aria-hidden />
         <div className="flex items-center gap-2 pb-3">
           <span
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
+            className={`pixel-box--fina flex h-8 w-8 shrink-0 items-center justify-center ${
               eDespesa ? "bg-despesa/10 text-despesa" : "bg-entrada/10 text-entrada"
             }`}
             aria-hidden
           >
             {eDespesa ? (
-              <CreditCard aria-hidden className="h-4 w-4" strokeWidth={2} />
+              <CreditCard aria-hidden className="h-4 w-4" />
             ) : (
-              <Plus aria-hidden className="h-4 w-4" strokeWidth={2.5} />
+              <Plus aria-hidden className="h-4 w-4" />
             )}
           </span>
-          <h2 className="text-lg font-bold">
+          <h2 className="font-pixel text-lg font-bold">
             {eDespesa ? "Editar despesa" : "Editar entrada"}
           </h2>
         </div>
 
         <div className="flex flex-col gap-4 pb-4">
           {ehGrupo && (
-            <p className="rounded-xl bg-menta/15 px-4 py-2 text-sm text-previsao">
+            <p className="pixel-box--fina bg-menta/15 px-4 py-2 text-sm text-previsao">
               Grupo de {nParcelas}x — as mudanças valem para todas as parcelas.
             </p>
           )}
@@ -210,7 +212,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
           />
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="editar-descricao" className="text-sm font-medium">
+            <label htmlFor="editar-descricao" className="font-pixel text-sm font-medium">
               Descrição
             </label>
             <input
@@ -228,7 +230,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="editar-mes" className="text-sm font-medium">
+            <label htmlFor="editar-mes" className="font-pixel text-sm font-medium">
               Mês da {ehGrupo ? "primeira parcela" : eDespesa ? "pagamento" : "recebimento"}
             </label>
             <div className="flex items-center gap-2">
@@ -237,7 +239,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
                 disabled={salvando || excluindo}
                 onClick={() => setMes(somarMes(mes, -1))}
                 aria-label="Mês anterior"
-                className="botao-min shrink-0 rounded-full hover:bg-foreground/5"
+                className="botao-min shrink-0 px-1 text-foreground/70 hover:text-foreground"
               >
                 <span aria-hidden className="text-xl">
                   ‹
@@ -256,7 +258,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
                 disabled={salvando || excluindo}
                 onClick={() => setMes(somarMes(mes, 1))}
                 aria-label="Próximo mês"
-                className="botao-min shrink-0 rounded-full hover:bg-foreground/5"
+                className="botao-min shrink-0 px-1 text-foreground/70 hover:text-foreground"
               >
                 <span aria-hidden className="text-xl">
                   ›
@@ -267,14 +269,14 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
 
           {/* Vencimento opcional do pagamento (cartão segue a fatura) */}
           {eDespesa && vencimentoDaFatura && !vencimento ? (
-            <p className="rounded-xl bg-menta/15 px-4 py-2 text-sm text-previsao">
+            <p className="pixel-box--fina bg-menta/15 px-4 py-2 text-sm text-previsao">
               Vence junto com a fatura do {cartaoEscolhido?.nome}, dia{" "}
               {vencimentoDaFatura} (definido em Ajustes).
             </p>
           ) : (
             eDespesa && (
               <div className="flex flex-col gap-1">
-                <label htmlFor="editar-vencimento" className="text-sm font-medium">
+                <label htmlFor="editar-vencimento" className="font-pixel text-sm font-medium">
                   Vence no dia <span className="font-normal text-foreground/50">(opcional)</span>
                 </label>
                 <input
@@ -301,13 +303,13 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
 
           {eDespesa && (
             <fieldset className="flex flex-col gap-2">
-              <legend className="text-sm font-medium">Pagou com</legend>
+              <legend className="font-pixel text-sm font-medium">Pagou com</legend>
               <div className="grid grid-cols-3 gap-2">
                 {(
                   [
-                    ["pix", "Pix", <QrCode key="pix" aria-hidden className="h-5 w-5" strokeWidth={2} />],
-                    ["boleto", "Boleto", <Barcode key="boleto" aria-hidden className="h-5 w-5" strokeWidth={2} />],
-                    ["cartao", "Cartão", <CreditCard key="cartao" aria-hidden className="h-5 w-5" strokeWidth={2} />],
+                    ["pix", "Pix", <QrCode key="pix" aria-hidden className="h-5 w-5" />],
+                    ["boleto", "Boleto", <Barcode key="boleto" aria-hidden className="h-5 w-5" />],
+                    ["cartao", "Cartão", <CreditCard key="cartao" aria-hidden className="h-5 w-5" />],
                   ] as const
                 ).map(([f, rotulo, icone]) => (
                   <button
@@ -320,10 +322,10 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
                       setForma(f);
                       setErro("");
                     }}
-                    className={`botao-min flex flex-col items-center justify-center gap-1 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                    className={`botao-min pixel-box--fina flex flex-col items-center justify-center gap-1 px-3 py-2.5 font-pixel text-xs font-semibold ${
                       forma === f
-                        ? "border-previsao bg-previsao text-white"
-                        : "border-borda bg-campo text-foreground/70"
+                        ? "bg-previsao text-white"
+                        : "bg-campo text-foreground/70"
                     }`}
                   >
                     {icone}
@@ -336,7 +338,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
 
           {eDespesa && forma === "cartao" && (
             <div className="flex flex-col gap-1">
-              <label htmlFor="editar-cartao" className="text-sm font-medium">
+              <label htmlFor="editar-cartao" className="font-pixel text-sm font-medium">
                 Cartão
               </label>
               <div className="flex min-w-0 items-center gap-2">
@@ -375,7 +377,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
             type="button"
             onClick={salvar}
             disabled={salvando || excluindo}
-            className="botao-min w-full rounded-xl bg-previsao px-4 py-3 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60"
+            className={botaoPrimario}
           >
             {salvando ? (
               <span className="inline-flex items-center gap-1">
@@ -393,7 +395,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
 
           {/* Excluir com confirmação em duas etapas */}
           {confirmando ? (
-            <div className="flex flex-col gap-2 rounded-xl border border-despesa bg-despesa/5 p-3">
+            <div className="pixel-box--fina flex flex-col gap-2 bg-despesa/5 p-3 [--borda:var(--despesa)]">
               <p className="text-sm font-medium text-despesa">
                 {ehGrupo
                   ? `Excluir todas as ${nParcelas} parcelas de "${descricao}"?`
@@ -404,7 +406,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
                   type="button"
                   onClick={excluir}
                   disabled={excluindo}
-                  className="botao-min flex-1 rounded-xl bg-despesa px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                  className="pixel-botao pixel-box--fina botao-min flex-1 bg-despesa px-4 py-2 font-pixel text-sm font-semibold text-white disabled:opacity-60"
                 >
                   {excluindo ? "Excluindo…" : "Sim, excluir"}
                 </button>
@@ -412,7 +414,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
                   type="button"
                   onClick={() => setConfirmando(false)}
                   disabled={excluindo}
-                  className="botao-min flex-1 rounded-xl border border-borda bg-surface px-4 py-2 text-sm font-semibold"
+                  className="pixel-box--fina botao-min flex-1 bg-surface px-4 py-2 font-pixel text-sm font-semibold"
                 >
                   Cancelar
                 </button>
@@ -423,9 +425,9 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
               type="button"
               onClick={() => setConfirmando(true)}
               disabled={salvando || excluindo}
-              className="botao-min flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-despesa hover:bg-despesa/10 disabled:opacity-60"
+              className="botao-min flex w-full items-center justify-center gap-2 px-4 py-2 text-sm font-medium text-despesa hover:bg-despesa/10 disabled:opacity-60"
             >
-              <Trash2 aria-hidden className="h-4 w-4" />
+              <Trash aria-hidden className="h-4 w-4" />
               Excluir {ehGrupo ? "todas as parcelas" : ""}
             </button>
           )}
@@ -433,7 +435,7 @@ function PainelEditar({ item, eDespesa, cartoes, onFechar }: PainelEditarProps) 
           <button
             type="button"
             onClick={onFechar}
-            className="botao-min w-full rounded-xl px-4 py-2 text-sm font-medium text-foreground/60 hover:text-foreground"
+            className="botao-min w-full px-4 py-2 text-sm font-medium text-foreground/60 hover:text-foreground"
           >
             Fechar
           </button>

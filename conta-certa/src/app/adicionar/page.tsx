@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Barcode, CreditCard, Plus, QrCode } from "lucide-react";
+import { Barcode, ChevronLeft, ChevronRight, CreditCard, Plus, QrCode } from "pixelarticons/react";
 import { Abas } from "@/components/Abas";
 import { CampoValor } from "@/components/CampoValor";
 import { IconeBanco } from "@/components/IconeBanco";
+import { Mascote } from "@/components/Mascote";
 import { adicionarDespesa, adicionarEntrada } from "@/lib/repositorio";
 import { formatarBRL } from "@/lib/dinheiro";
 import { dividirParcelas, diaValido, mesAtual, mesValido, nomeMes, somarMes } from "@/lib/mes";
@@ -15,9 +16,11 @@ import { useDados } from "@/lib/useDados";
 type Modo = "despesa" | "entrada";
 
 const inputClasse =
-  "botao-min w-full min-w-0 rounded-xl border border-borda bg-campo px-4 py-2.5 text-[15px] outline-none focus:border-previsao focus:ring-2 focus:ring-menta";
+  "botao-min pixel-box--fina w-full min-w-0 bg-campo px-4 py-2.5 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-previsao";
 const botaoPrimario =
-  "botao-min w-full rounded-xl bg-previsao px-4 py-3 text-base font-semibold text-white hover:opacity-90 disabled:opacity-60";
+  "pixel-botao pixel-box pixel-box--sombra botao-min w-full bg-previsao px-4 py-3 font-pixel text-base font-semibold text-white hover:opacity-90 disabled:opacity-60";
+const botaoMes =
+  "botao-min pixel-box--fina px-3 py-1.5 font-pixel text-xs font-medium text-previsao hover:bg-menta/20 disabled:opacity-40";
 
 const OPCOES_PARCELAS = Array.from({ length: 24 }, (_, i) => i + 1);
 
@@ -128,12 +131,12 @@ export default function PaginaAdicionar() {
   return (
     <div className="flex flex-1 flex-col">
       <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-6">
-        <h1 className="pb-4 text-lg font-bold">Adicionar</h1>
+        <h1 className="pb-4 font-pixel text-lg font-bold">Adicionar</h1>
 
         <div
           role="tablist"
           aria-label="Tipo de lançamento"
-          className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-foreground/5 p-1"
+          className="mb-4 grid grid-cols-2 gap-2"
         >
           {(["despesa", "entrada"] as const).map((m) => (
             <button
@@ -145,14 +148,14 @@ export default function PaginaAdicionar() {
                 setModo(m);
                 setErro("");
               }}
-              className={`botao-min flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold capitalize transition-colors ${
-                modo === m ? "bg-surface text-foreground shadow-sm" : "text-foreground/60"
+              className={`botao-min pixel-box--fina flex items-center justify-center gap-1.5 px-3 py-2 font-pixel text-sm font-semibold capitalize ${
+                modo === m ? "bg-previsao text-white" : "bg-surface text-foreground/60"
               }`}
             >
               {m === "despesa" ? (
-                <CreditCard aria-hidden className="h-4 w-4" strokeWidth={2} />
+                <CreditCard aria-hidden className="h-4 w-4" />
               ) : (
-                <Plus aria-hidden className="h-4 w-4" strokeWidth={2.5} />
+                <Plus aria-hidden className="h-4 w-4" />
               )}
               {m === "despesa" ? "Despesa" : "Entrada"}
             </button>
@@ -182,7 +185,7 @@ export default function PaginaAdicionar() {
           />
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="descricao" className="text-sm font-medium">
+            <label htmlFor="descricao" className="font-pixel text-sm font-medium">
               Descrição
             </label>
             <input
@@ -201,7 +204,7 @@ export default function PaginaAdicionar() {
           </div>
 
           <div className="flex flex-col gap-1">
-            <label htmlFor="mes" className="text-sm font-medium">
+            <label htmlFor="mes" className="font-pixel text-sm font-medium">
               Mês de {modo === "despesa" ? "pagamento" : "recebimento"}
             </label>
             <div className="flex items-center gap-2">
@@ -209,11 +212,9 @@ export default function PaginaAdicionar() {
                 type="button"
                 onClick={() => setMes(somarMes(mes, -1))}
                 aria-label="Mês anterior"
-                className="botao-min shrink-0 rounded-full hover:bg-foreground/5"
+                className="botao-min flex shrink-0 items-center justify-center text-foreground/70 hover:text-foreground"
               >
-                <span aria-hidden className="text-xl">
-                  ‹
-                </span>
+                <ChevronLeft aria-hidden className="h-6 w-6" />
               </button>
               <input
                 id="mes"
@@ -227,11 +228,9 @@ export default function PaginaAdicionar() {
                 type="button"
                 onClick={() => setMes(somarMes(mes, 1))}
                 aria-label="Próximo mês"
-                className="botao-min shrink-0 rounded-full hover:bg-foreground/5"
+                className="botao-min flex shrink-0 items-center justify-center text-foreground/70 hover:text-foreground"
               >
-                <span aria-hidden className="text-xl">
-                  ›
-                </span>
+                <ChevronRight aria-hidden className="h-6 w-6" />
               </button>
             </div>
             <div className="flex gap-2 pt-1">
@@ -239,7 +238,7 @@ export default function PaginaAdicionar() {
                 type="button"
                 disabled={salvando || mes === mesAtual()}
                 onClick={() => setMes(mesAtual())}
-                className="rounded-full px-3 py-1 text-xs font-medium text-previsao hover:bg-menta/20 disabled:opacity-40"
+                className={botaoMes}
               >
                 Mês atual
               </button>
@@ -247,7 +246,7 @@ export default function PaginaAdicionar() {
                 type="button"
                 disabled={salvando || mes === somarMes(mesAtual(), 1)}
                 onClick={() => setMes(somarMes(mesAtual(), 1))}
-                className="rounded-full px-3 py-1 text-xs font-medium text-previsao hover:bg-menta/20 disabled:opacity-40"
+                className={botaoMes}
               >
                 Próximo mês
               </button>
@@ -256,7 +255,7 @@ export default function PaginaAdicionar() {
 
           {/* Parcelas: vale para despesa e entrada */}
           <div className="flex flex-col gap-1">
-            <label htmlFor="parcelas" className="text-sm font-medium">
+            <label htmlFor="parcelas" className="font-pixel text-sm font-medium">
               {modo === "despesa" ? "Pagar" : "Receber"}
             </label>
             <select
@@ -276,14 +275,14 @@ export default function PaginaAdicionar() {
 
           {/* Vencimento opcional do pagamento (cartão segue a fatura) */}
           {modo === "despesa" && vencimentoDaFatura ? (
-            <p className="rounded-xl bg-menta/15 px-4 py-2 text-sm text-previsao">
+            <p className="pixel-box--fina bg-menta/15 px-4 py-2 text-sm text-previsao">
               Vence junto com a fatura do {cartaoEscolhido?.nome}, dia{" "}
               {vencimentoDaFatura} (definido em Ajustes).
             </p>
           ) : (
             modo === "despesa" && (
               <div className="flex flex-col gap-1">
-                <label htmlFor="vencimento" className="text-sm font-medium">
+                <label htmlFor="vencimento" className="font-pixel text-sm font-medium">
                   Vence no dia <span className="font-normal text-foreground/50">(opcional)</span>
                 </label>
                 <input
@@ -304,13 +303,13 @@ export default function PaginaAdicionar() {
 
           {modo === "despesa" && (
             <fieldset className="flex flex-col gap-2">
-              <legend className="text-sm font-medium">Pagou com</legend>
+              <legend className="font-pixel text-sm font-medium">Pagou com</legend>
               <div className="grid grid-cols-3 gap-2">
                 {(
                   [
-                    ["pix", "Pix", <QrCode key="pix" aria-hidden className="h-5 w-5" strokeWidth={2} />],
-                    ["boleto", "Boleto", <Barcode key="boleto" aria-hidden className="h-5 w-5" strokeWidth={2} />],
-                    ["cartao", "Cartão", <CreditCard key="cartao" aria-hidden className="h-5 w-5" strokeWidth={2} />],
+                    ["pix", "Pix", <QrCode key="pix" aria-hidden className="h-5 w-5" />],
+                    ["boleto", "Boleto", <Barcode key="boleto" aria-hidden className="h-5 w-5" />],
+                    ["cartao", "Cartão", <CreditCard key="cartao" aria-hidden className="h-5 w-5" />],
                   ] as const
                 ).map(([f, rotulo, icone]) => (
                   <button
@@ -323,10 +322,10 @@ export default function PaginaAdicionar() {
                       setForma(f);
                       setErro("");
                     }}
-                    className={`botao-min flex flex-col items-center justify-center gap-1 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                    className={`botao-min pixel-box--fina flex flex-col items-center justify-center gap-1 px-3 py-2.5 font-pixel text-xs font-semibold ${
                       forma === f
-                        ? "border-previsao bg-previsao text-white"
-                        : "border-borda bg-campo text-foreground/70"
+                        ? "bg-previsao text-white"
+                        : "bg-campo text-foreground/70"
                     }`}
                   >
                     {icone}
@@ -338,14 +337,14 @@ export default function PaginaAdicionar() {
           )}
 
           {modo === "despesa" && forma === "cartao" && (
-            <div className="flex flex-col gap-4 rounded-2xl bg-surface p-4 shadow-sm">
+            <div className="pixel-box flex flex-col gap-4 p-4">
               {cartoes.length === 0 ? (
                 <p className="text-sm text-foreground/60">
                   Você ainda não tem cartões. Adicione em Ajustes.
                 </p>
               ) : (
                 <div className="flex flex-col gap-1">
-                  <label htmlFor="cartao" className="text-sm font-medium">
+                  <label htmlFor="cartao" className="font-pixel text-sm font-medium">
                     Cartão
                   </label>
                   <div className="flex min-w-0 items-center gap-2">
@@ -379,7 +378,7 @@ export default function PaginaAdicionar() {
           )}
 
           {modo === "entrada" && parcelas === 1 && (
-            <label className="flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-sm">
+            <label className="pixel-box flex items-center gap-3 p-4">
               <input
                 type="checkbox"
                 disabled={salvando}
@@ -397,7 +396,9 @@ export default function PaginaAdicionar() {
 
           <button type="submit" disabled={salvando} className={botaoPrimario}>
             {salvando ? (
-              <span className="inline-flex items-center gap-1">
+              // Mascote Feliz no lançamento salvo (guia 5.1).
+              <span className="inline-flex items-center gap-2">
+                <Mascote estado="feliz" tamanho={28} animar={false} />
                 Salvando
                 <span className="pontinhos" aria-hidden>
                   <span />

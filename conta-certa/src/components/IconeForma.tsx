@@ -1,4 +1,4 @@
-import { Barcode, CreditCard, QrCode } from "lucide-react";
+import { Barcode, CreditCard, QrCode } from "pixelarticons/react";
 import type { Forma } from "@/lib/tipos";
 
 interface Props {
@@ -6,9 +6,9 @@ interface Props {
   className?: string;
 }
 
-/** Ícone da forma de pagamento (lucide-react). Pix usa QrCode (não há oficial). */
+/** Ícone da forma de pagamento (pixelarticons, grade 24×24). */
 export function IconeForma({ forma, className }: Props) {
-  const props = { className: className ?? "h-5 w-5", strokeWidth: 2, "aria-hidden": true } as const;
+  const props = { className: className ?? "h-5 w-5", "aria-hidden": true } as const;
   switch (forma) {
     case "pix":
       return <QrCode {...props} />;

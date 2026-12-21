@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "pixelarticons/react";
 import { Abas } from "@/components/Abas";
-import { AguaNivel } from "@/components/AguaNivel";
 import { AlertasVencimento } from "@/components/AlertasVencimento";
+import { Cabecalho } from "@/components/Cabecalho";
 import { CadastroInicial } from "@/components/CadastroInicial";
+import { CardSaldo } from "@/components/CardSaldo";
 import { ChecklistMes } from "@/components/ChecklistMes";
-import { ResumoMesHeader } from "@/components/ResumoMes";
 import { calcularAlertasVencimento, resumirMes } from "@/lib/calculos";
 import { mesAtual, mesValido, nomeMesAno, somarMes } from "@/lib/mes";
 import { useDados } from "@/lib/useDados";
@@ -46,8 +45,7 @@ export default function PaginaMes() {
   }
 
   const resumo = resumirMes(config, despesas, entradas, mes);
-  // Proporção gasta das entradas do mês, para o nível da água.
-  const proporcaoGasta = resumo.entradas > 0 ? resumo.despesas / resumo.entradas : 1;
+  const resumoAnterior = resumirMes(config, despesas, entradas, somarMes(mes, -1));
   // Alertas: despesas pendentes do mês atual para frente (inclui vencidas).
   const alertas = calcularAlertasVencimento(
     despesas.filter((d) => d.mes >= mesRef),
@@ -55,34 +53,42 @@ export default function PaginaMes() {
     mesRef
   ).slice(0, 5);
 
+  // O mascote do cabeçalho reflete o mês visualizado (guia 5.1):
+  const doMes = despesas.filter((d) => d.mes === mes);
+  const temEntradasMes = entradas.some((e) => e.mes === mes);
+  const vazio = doMes.length === 0 && !temEntradasMes;
+  const tudoPago = doMes.length > 0 && doMes.every((d) => d.paga);
+  const estadoMascote = vazio ? ("descansando" as const) : tudoPago ? ("conquista" as const) : ("feliz" as const);
+
   return (
     <div className="flex flex-1 flex-col">
-      <main className="mx-auto w-full max-w-md flex-1 px-4 pt-4 pb-28">
-        <nav aria-label="Trocar mês" className="flex items-center justify-between pb-4">
+      <main className="mx-auto w-full max-w-md flex-1 px-4 pt-3 pb-6">
+        <Cabecalho estado={estadoMascote} />
+
+        <nav aria-label="Trocar mês" className="flex items-center justify-between pb-2 pt-1">
           <button
             type="button"
             onClick={() => setMes(somarMes(mes, -1))}
             aria-label={`Mês anterior, ${nomeMesAno(somarMes(mes, -1))}`}
-            className="botao-min flex items-center justify-center rounded-full hover:bg-foreground/5"
+            className="botao-min flex items-center justify-center text-foreground/70 hover:text-foreground"
           >
             <ChevronLeft aria-hidden className="h-6 w-6" />
           </button>
-          <h1 className="text-lg font-bold">{nomeMesAno(mes)}</h1>
+          <h1 className="font-pixel text-lg font-bold">{nomeMesAno(mes)}</h1>
           <button
             type="button"
             onClick={() => setMes(somarMes(mes, 1))}
             aria-label={`Próximo mês, ${nomeMesAno(somarMes(mes, 1))}`}
-            className="botao-min flex items-center justify-center rounded-full hover:bg-foreground/5"
+            className="botao-min flex items-center justify-center text-foreground/70 hover:text-foreground"
           >
             <ChevronRight aria-hidden className="h-6 w-6" />
           </button>
         </nav>
 
-        <div className="flex flex-col gap-4">
-          <ResumoMesHeader resumo={resumo} />
-          <AguaNivel proporcao={proporcaoGasta} valor={resumo.saldo} />
+        <div className="flex flex-col gap-3">
+          <CardSaldo resumo={resumo} saldoAnterior={resumoAnterior.saldo} />
           {diasSemBackup >= 30 && (
-            <p className="rounded-xl bg-surface px-4 py-2 text-xs text-foreground/60 shadow-sm">
+            <p className="pixel-box px-4 py-2 text-xs text-foreground/70">
               Faz {diasSemBackup === Infinity ? "tempo" : `${diasSemBackup} dias`} que você não
               exporta um backup. Toque em Ajustes → Backup para não perder seus dados.
             </p>
@@ -97,14 +103,6 @@ export default function PaginaMes() {
           />
         </div>
       </main>
-
-      <Link
-        href={`/adicionar?mes=${mes}`}
-        aria-label="Adicionar despesa ou entrada"
-        className="fixed right-5 bottom-24 z-10 flex h-14 w-14 items-center justify-center rounded-full bg-previsao text-white shadow-lg hover:opacity-90 md:right-[max(1.25rem,calc(50%-16rem))] md:translate-x-4"
-      >
-        <Plus aria-hidden className="h-7 w-7" strokeWidth={2.5} />
-      </Link>
 
       <Abas />
     </div>
